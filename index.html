@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>City One للعقارات (نموذج مبدئي)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1e2e; --ink2:#51627a; --bg:#f5f3ee; --card:#fff; --line:#e6e1d6;
+  --navy:#0e2a47; --navy2:#17456f; --gold:#c99a3b; --gold2:#e8c36d; --wa:#1faf54;
+  --r:18px; --shadow:0 10px 30px rgba(15,30,46,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Cairo,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.ribbon{background:#fff4d6;color:#6b4d0b;text-align:center;font-size:13px;padding:5px 12px;border-bottom:1px solid #f0dfa8}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:22px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;direction:ltr}
+.logo i{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--navy),var(--navy2));display:grid;place-items:center}
+.logo b span{color:var(--gold)}
+nav{display:flex;gap:20px;margin-inline-start:auto;font-weight:600;font-size:15px;color:var(--ink2)}
+nav a:hover{color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:10px 18px;font-weight:700;font-size:15px;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2b1d00}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-line{border:1.5px solid var(--line);background:#fff}
+.btn svg{width:19px;height:19px;flex:none}
+
+.hero{position:relative;background:linear-gradient(160deg,#081c31 0%,var(--navy) 45%,#1d557f 100%);color:#fff;padding:58px 0 118px;overflow:hidden}
+.hero svg.sky{position:absolute;bottom:0;inset-inline:0;width:100%;height:150px;opacity:.16}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(28px,5vw,48px);font-weight:800;line-height:1.35;max-width:720px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{color:#c9d8ea;margin-top:10px;font-size:17px;max-width:560px}
+
+.search{position:relative;z-index:2;background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(8,28,49,.18);margin-top:-76px;padding:18px}
+.tabs{display:inline-flex;background:#f1eee7;border-radius:12px;padding:4px;margin-bottom:14px}
+.tabs button{padding:6px 22px;border-radius:9px;font-weight:700;font-size:14px;color:var(--ink2)}
+.tabs button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.fields{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;align-items:end}
+label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+input,select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;font-size:15px}
+
+section{padding:52px 0 8px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+h2{font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.4}
+.sub{color:var(--ink2);font-size:15px}
+.tools{display:flex;gap:10px;align-items:center}
+.tools select{width:auto}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 15px;font-weight:700;font-size:14px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:#ffe9ee;border-color:#f3a9bb;color:#a5173a}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;border:1px solid #efebe2}
+.pic{position:relative;aspect-ratio:16/10;cursor:pointer;background:#cfe0ee}
+.pic > svg,.pic > img{width:100%;height:100%;display:block;object-fit:cover}
+.badge{position:absolute;top:12px;right:12px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 13px}
+.badge.rent{background:var(--gold);color:#2b1d00}
+.fav{position:absolute;top:10px;left:10px;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+.fav svg{width:20px;height:20px;fill:none;stroke:#a5173a;stroke-width:2}
+.fav[aria-pressed="true"] svg{fill:#d6214c;stroke:#d6214c}
+.body{padding:15px 17px 17px;display:flex;flex-direction:column;gap:7px;flex:1}
+.price{font-size:22px;font-weight:800;color:var(--navy)}
+.price small{font-size:13px;color:var(--ink2);font-weight:600}
+.title{font-weight:700;font-size:16.5px;line-height:1.6}
+.loc{color:var(--ink2);font-size:14px}
+.specs{display:flex;gap:16px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px;margin-top:auto;font-size:13.5px;color:var(--ink2);font-weight:600}
+.specs b{color:var(--ink)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
+.empty{grid-column:1/-1;text-align:center;padding:44px 16px;background:#fff;border-radius:var(--r);border:1.5px dashed var(--line)}
+
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.area{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--r);padding:22px;text-align:right;transition:transform .15s}
+.area:hover{transform:translateY(-3px)}
+.area strong{display:block;font-size:19px}
+.area span{color:var(--gold2);font-size:14px;font-weight:600}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:#fff;border-radius:22px;padding:24px;box-shadow:var(--shadow);border:1px solid #efebe2}
+.panel h3{font-size:20px;line-height:1.5}
+.panel form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.panel form .full{grid-column:1/-1}
+.panel.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel.dark label,.panel.dark .sub{color:#b9cbe0}
+.panel.dark input,.panel.dark select{color:var(--ink)}
+
+footer{background:#081c31;color:#b9cbe0;margin-top:62px;padding:34px 0 96px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .logo{color:#fff}
+
+dialog{border:0;border-radius:22px;padding:0;width:min(720px,94vw);max-height:90vh;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(8,20,35,.65)}
+.d-pic{position:relative;aspect-ratio:16/8}
+.d-pic > svg,.d-pic > img{width:100%;height:100%;display:block;object-fit:cover}
+.close{position:absolute;top:12px;left:12px;width:38px;height:38px;border-radius:50%;background:#fff;font-size:22px;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.d-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:13px;color:var(--ink)}
+.table{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.table div{background:#f5f3ee;border-radius:12px;padding:9px;text-align:center;font-size:12.5px;color:var(--ink2)}
+.table b{display:block;font-size:16px;color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags span{background:#eaf1f8;color:var(--navy2);border-radius:99px;padding:3px 13px;font-size:13px;font-weight:700}
+
+.dock{display:none;position:fixed;bottom:0;inset-inline:0;z-index:15;background:#fff;border-top:1px solid var(--line);padding:10px 14px;gap:10px}
+.dock .btn{flex:1}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:40;max-width:92vw;text-align:center}
+.toast.on{opacity:1}
+
+@media (max-width:860px){
+  nav,header .btn-wa{display:none}
+  header .logo{margin-inline:auto}
+  .fields{grid-template-columns:1fr 1fr}
+  .fields .btn{grid-column:1/-1}
+  .split{grid-template-columns:1fr}
+  .dock{display:flex}
+  .hero{padding:34px 0 108px}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .table{grid-template-columns:1fr 1fr}
+  .panel form{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">نموذج مبدئي لتوضيح الفكرة. العقارات والأسعار هنا أمثلة، مش عروض حقيقية.</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8c36d" stroke-width="2" stroke-linejoin="round"><path d="M4 21V9l6-4v16M10 21V3l10 6v12M2 21h20"/></svg></i>
+      <b>City <span>One</span></b>
+    </a>
+    <nav>
+      <a href="#listings">العقارات</a>
+      <a href="#areas">المناطق</a>
+      <a href="#sell">اعرض عقارك</a>
+      <a href="#admin">لوحة التحكم</a>
+    </nav>
+    <a class="btn btn-wa" data-wa="السلام عليكم، حابب أستفسر عن العقارات المتاحة." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>كلّمنا واتساب</a>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+
+<div class="hero" id="top">
+  <svg class="sky" viewBox="0 0 1200 150" preserveAspectRatio="none" fill="#fff"><path d="M0 150V90h60V50h70v70h50V70h40V20h55v100h70V85h80v40h45V40h60v85h90V60h50v55h75V30h65v90h60V75h80v45h70V55h65v65h85v30Z"/></svg>
+  <div class="wrap">
+    <h1>دوّر على بيتك الجاي <em>من موبايلك</em></h1>
+    <p>شوف كل العقارات المتاحة بالسعر والمساحة، وابعت استفسارك على واتساب بضغطة واحدة.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <form class="search" id="search">
+    <div class="tabs" role="group" aria-label="الغرض">
+      <button type="button" data-purpose="" aria-pressed="true">الكل</button>
+      <button type="button" data-purpose="sale" aria-pressed="false">بيع</button>
+      <button type="button" data-purpose="rent" aria-pressed="false">إيجار</button>
+    </div>
+    <div class="fields">
+      <div><label for="f-type">نوع العقار</label><select id="f-type"></select></div>
+      <div><label for="f-area">المنطقة</label><select id="f-area"></select></div>
+      <div><label for="f-rooms">عدد الغرف</label><select id="f-rooms"><option value="0">أي عدد</option><option value="2">2 أو أكتر</option><option value="3">3 أو أكتر</option><option value="4">4 أو أكتر</option></select></div>
+      <div><label for="f-max">أقصى سعر (جنيه)</label><input id="f-max" type="number" inputmode="numeric" min="0" step="1000" placeholder="من غير حد"></div>
+      <button class="btn btn-gold" type="submit">اعرض النتايج</button>
+    </div>
+  </form>
+</div>
+
+<main>
+  <section id="listings">
+    <div class="wrap">
+      <div class="head">
+        <div><h2>العقارات المتاحة</h2><p class="sub" id="count" aria-live="polite"></p></div>
+        <div class="tools">
+          <button type="button" class="chip" id="onlyFav" aria-pressed="false">المفضلة</button>
+          <select id="sort" aria-label="الترتيب"><option value="new">الأحدث</option><option value="low">السعر: من الأقل</option><option value="high">السعر: من الأعلى</option></select>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="areas">
+    <div class="wrap">
+      <div class="head"><div><h2>تصفّح حسب المنطقة</h2><p class="sub">دوس على المنطقة وشوف المتاح فيها.</p></div></div>
+      <div class="areas" id="areaList"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="panel" id="sell">
+        <h3>عندك عقار للبيع أو الإيجار؟</h3>
+        <p class="sub">اكتب التفاصيل وهتتبعت رسالة جاهزة على واتساب.</p>
+        <form id="sellForm">
+          <div><label for="s-name">الاسم</label><input id="s-name" required></div>
+          <div><label for="s-purpose">عاوز</label><select id="s-purpose"><option>أبيع</option><option>أأجّر</option></select></div>
+          <div><label for="s-area">المنطقة</label><input id="s-area" required></div>
+          <div><label for="s-size">المساحة (متر)</label><input id="s-size" type="number" inputmode="numeric" min="1" required></div>
+          <button class="btn btn-wa full" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>ابعت على واتساب</button>
+        </form>
+      </div>
+
+      <div class="panel dark" id="admin">
+        <h3>جرّب لوحة التحكم</h3>
+        <p class="sub">ضيف عقار وهيظهر فوراً في أول القايمة (تجربة بس، ومفيش حاجة بتتحفظ).</p>
+        <form id="addForm">
+          <div class="full"><label for="a-title">عنوان العقار</label><input id="a-title" required placeholder="مثلاً: شقة بحري قريبة من المترو"></div>
+          <div><label for="a-type">النوع</label><select id="a-type"></select></div>
+          <div><label for="a-purpose">الغرض</label><select id="a-purpose"><option value="sale">بيع</option><option value="rent">إيجار</option></select></div>
+          <div><label for="a-area">المنطقة</label><select id="a-area"></select></div>
+          <div><label for="a-price">السعر (جنيه)</label><input id="a-price" type="number" inputmode="numeric" min="1" required></div>
+          <div><label for="a-size">المساحة (متر)</label><input id="a-size" type="number" inputmode="numeric" min="1" required></div>
+          <div><label for="a-rooms">الغرف</label><input id="a-rooms" type="number" inputmode="numeric" min="0" value="3"></div>
+          <div class="full"><label for="a-photo">صورة العقار (اختياري)</label><input id="a-photo" type="file" accept="image/*" style="background:#fff;color:#0f1e2e"></div>
+          <button class="btn btn-gold full" type="submit">انشر العقار</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><div class="logo"><b>City <span>One</span></b></div><p>للتواصل: <a href="tel:+201005254485" dir="ltr">0100 525 4485</a></p></div>
+    <div><p>تصميم مبدئي: عبد الرحمن خلوي</p><p>الصور رسومات توضيحية، وهتتبدل بصور عقاراتكم.</p></div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn-wa" data-wa="السلام عليكم، حابب أستفسر عن العقارات المتاحة." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>واتساب</a>
+  <a class="btn btn-navy" href="tel:+201005254485">اتصل بينا</a>
+</div>
+
+<dialog id="dlg" aria-label="تفاصيل العقار"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const PHONE = "201005254485";
+const TYPES = ["شقة","دوبلكس","فيلا","مكتب","محل"];
+const AREAS = ["المعادي دجلة","المعادي الجديدة","زهراء المعادي","المقطم","التجمع الخامس"];
+const ITEMS = [
+  {id:101,type:"شقة",p:"sale",area:0,price:4850000,size:165,rooms:3,baths:2,floor:"الرابع",title:"شقة تشطيب كامل في شارع هادي",tags:["أسانسير","بلكونة","غاز طبيعي"]},
+  {id:102,type:"شقة",p:"rent",area:1,price:14000,size:120,rooms:2,baths:1,floor:"التاني",title:"شقة مفروشة قريبة من الخدمات",tags:["مفروشة","تكييفات","إنترنت"]},
+  {id:103,type:"فيلا",p:"sale",area:4,price:18500000,size:420,rooms:5,baths:4,floor:"أرضي + 2",title:"فيلا مستقلة بجنينة خاصة",tags:["جنينة","جراج","غرفة أمن"]},
+  {id:104,type:"دوبلكس",p:"sale",area:3,price:6900000,size:260,rooms:4,baths:3,floor:"الأخير",title:"دوبلكس بروف وإطلالة مفتوحة",tags:["روف","إطلالة","جراج"]},
+  {id:105,type:"مكتب",p:"rent",area:1,price:22000,size:95,rooms:3,baths:1,floor:"الأول",title:"مكتب إداري على شارع رئيسي",tags:["رخصة إداري","أسانسير","استقبال"]},
+  {id:106,type:"محل",p:"rent",area:2,price:18500,size:60,rooms:0,baths:1,floor:"أرضي",title:"محل بواجهة عريضة في منطقة حيوية",tags:["واجهة زجاج","عداد تجاري"]},
+  {id:107,type:"شقة",p:"sale",area:2,price:2750000,size:110,rooms:2,baths:1,floor:"التالت",title:"شقة نص تشطيب بسعر مناسب",tags:["بحري","قريبة من المواصلات"]},
+  {id:108,type:"شقة",p:"rent",area:0,price:26000,size:190,rooms:3,baths:2,floor:"الخامس",title:"شقة واسعة بريسبشن كبير",tags:["أسانسير","حارس","بلكونتين"]},
+  {id:109,type:"فيلا",p:"rent",area:4,price:85000,size:350,rooms:4,baths:3,floor:"أرضي + 1",title:"فيلا بحمام سباحة داخل كمبوند",tags:["حمام سباحة","كمبوند","جنينة"]}
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => n.toLocaleString("en-US");
+const wa = t => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+const label = p => p === "sale" ? "للبيع" : "للإيجار";
+const code = x => "CO-" + x.id;
+const msg = x => `السلام عليكم، مهتم بالعقار ${code(x)}: ${x.title} في ${AREAS[x.area]} (${label(x.p)}، ${money(x.price)} جنيه). هو لسه متاح؟`;
+const waIcon = '<svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>';
+
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem("co-favs") || "[]")); } catch (e) {}
+const state = {purpose:"", type:"", area:"", rooms:0, max:0, onlyFav:false, sort:"new"};
+
+/* illustrations: stand-ins until the office sends real photos */
+function art(x){
+  const skies = [["#bfe0f5","#eef7fd"],["#ffd9b0","#fff2e2"],["#c9d6f5","#f1f4fd"],["#bfe8dd","#effaf7"]];
+  const walls = ["#f4ead9","#e9d3bd","#dfe6ee","#efe0c6","#d8e3d4"];
+  const [s1,s2] = skies[x.id % 4], w = walls[x.id % 5], g = "sky" + (x.id % 4);
+  const win = (X,Y,W,H,on) => `<rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="2" fill="${on?"#ffd98a":"#3c6b94"}"/><rect x="${X+W/2-1}" y="${Y}" width="2" height="${H}" fill="#fff" opacity=".7"/>`;
+  const tree = (X,s=1) => `<g transform="translate(${X} 212) scale(${s})"><rect x="-4" y="-30" width="8" height="30" fill="#7a5a3c"/><circle cy="-46" r="25" fill="#4f8a5b"/><circle cx="-13" cy="-34" r="16" fill="#5d9c68"/></g>`;
+  let b = "";
+  if (x.type === "فيلا") {
+    b = `<rect x="90" y="112" width="130" height="100" fill="${w}"/><polygon points="78,115 155,62 232,115" fill="#9c4f3d"/><rect x="210" y="132" width="110" height="80" fill="#fff"/><rect x="204" y="124" width="122" height="12" fill="#2f4a66"/>`
+      + win(108,132,30,28,1) + win(172,132,30,28) + `<rect x="138" y="170" width="34" height="42" fill="#6a4a33"/>` + win(226,150,36,34) + win(274,150,32,34,1)
+      + tree(48,1.15) + tree(354,.95);
+  } else if (x.type === "محل") {
+    b = `<rect x="70" y="60" width="260" height="152" fill="${w}"/>` + [0,1,2,3].map(i=>win(95+i*58,76,34,30,i===2)).join("")
+      + `<rect x="94" y="140" width="212" height="72" fill="#2f4a66"/><rect x="104" y="148" width="86" height="56" fill="#a9d4ee"/><rect x="210" y="148" width="86" height="56" fill="#a9d4ee"/><rect x="190" y="156" width="20" height="56" fill="#1d3048"/>`
+      + Array.from({length:8},(_,i)=>`<path d="M${88+i*28} 122h28v16a14 12 0 0 1-28 0z" fill="${i%2?"#fff":"#c9493a"}"/>`).join("") + tree(36,.8) + tree(366,.8);
+  } else if (x.type === "مكتب") {
+    b = `<rect x="120" y="34" width="160" height="178" rx="6" fill="#2f5d85"/>` + Array.from({length:24},(_,i)=>`<rect x="${132+(i%4)*36}" y="${46+Math.floor(i/4)*25}" width="28" height="19" fill="${i%7===3?"#ffd98a":"#9fcbe8"}"/>`).join("")
+      + `<rect x="64" y="120" width="56" height="92" fill="${w}"/><rect x="280" y="98" width="58" height="114" fill="${w}"/>` + [0,1,2].map(i=>win(76,134+i*25,30,15)+win(294,112+i*29,30,18)).join("") + tree(34,.8) + tree(368,.9);
+  } else {
+    const floors = x.type === "دوبلكس" ? 4 : 5, top = 212 - floors*32 - 12;
+    b = `<rect x="108" y="${top}" width="184" height="${212-top}" fill="${w}"/><rect x="100" y="${top-8}" width="200" height="12" fill="#2f4a66"/>`
+      + Array.from({length:floors-1},(_,r)=>[0,1,2].map(c=>win(126+c*56,top+16+r*32,36,20,(r+c+x.id)%4===0)+`<rect x="${121+c*56}" y="${top+37+r*32}" width="46" height="4" fill="#2f4a66" opacity=".65"/>`).join("")).join("")
+      + `<rect x="184" y="180" width="32" height="32" fill="#6a4a33"/>` + win(126,182,36,20) + win(238,182,36,20) + tree(62,1.1) + tree(338,.9);
+  }
+  return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="رسم توضيحي: ${esc(x.type)}"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient></defs><rect width="400" height="250" fill="url(#${g})"/><circle cx="${340-(x.id%3)*120}" cy="48" r="20" fill="#fff" opacity=".75"/>${b}<rect y="212" width="400" height="38" fill="#9fb59a"/><rect y="228" width="400" height="22" fill="#6c7a86"/></svg>`;
+}
+const picture = x => x.photo ? `<img src="${x.photo}" alt="${esc(x.title)}">` : art(x);
+
+function visible(){
+  const list = ITEMS.filter(x =>
+    (!state.purpose || x.p === state.purpose) &&
+    (!state.type || x.type === state.type) &&
+    (state.area === "" || x.area === Number(state.area)) &&
+    x.rooms >= state.rooms &&
+    (!state.max || x.price <= state.max) &&
+    (!state.onlyFav || favs.has(x.id)));
+  if (state.sort === "low") list.sort((a,b) => a.price - b.price);
+  else if (state.sort === "high") list.sort((a,b) => b.price - a.price);
+  else list.sort((a,b) => b.id - a.id);
+  return list;
+}
+
+function render(){
+  const list = visible();
+  $("#count").textContent = `${list.length} من ${ITEMS.length} عقار`;
+  $("#grid").innerHTML = list.map(x => `
+    <article class="card">
+      <div class="pic" data-open="${x.id}">${picture(x)}
+        <span class="badge ${x.p==="rent"?"rent":""}">${label(x.p)}</span>
+        <button type="button" class="fav" data-fav="${x.id}" aria-pressed="${favs.has(x.id)}" aria-label="أضف للمفضلة"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21Z"/></svg></button>
+      </div>
+      <div class="body">
+        <div class="price">${money(x.price)} <small>جنيه${x.p==="rent"?" / شهرياً":""}</small></div>
+        <div class="title">${esc(x.title)}</div>
+        <div class="loc">${x.type} · ${AREAS[x.area]} · <bdi>${code(x)}</bdi></div>
+        <div class="specs"><span><b>${x.size}</b> متر</span>${x.rooms?`<span><b>${x.rooms}</b> غرف</span>`:""}<span><b>${x.baths}</b> حمام</span></div>
+        <div class="actions">
+          <button type="button" class="btn btn-line" data-open="${x.id}">التفاصيل</button>
+          <a class="btn btn-wa" href="${wa(msg(x))}" target="_blank" rel="noopener">${waIcon}استفسر</a>
+        </div>
+      </div>
+    </article>`).join("") || `<div class="empty"><h3>مفيش عقار مطابق للبحث ده</h3><p class="sub">غيّر الاختيارات أو ابعتلنا طلبك على واتساب.</p><p style="margin-top:14px"><button type="button" class="btn btn-navy" data-reset>اعرض كل العقارات</button></p></div>`;
+}
+
+function renderAreas(){
+  $("#areaList").innerHTML = AREAS.map((a,i) => `<button type="button" class="area" data-area="${i}"><strong>${a}</strong><span>${ITEMS.filter(x=>x.area===i).length} عقار</span></button>`).join("");
+}
+
+function openItem(id){
+  const x = ITEMS.find(i => i.id === id), d = $("#dlg");
+  d.innerHTML = `
+    <div class="d-pic">${picture(x)}<button type="button" class="close" aria-label="إغلاق">×</button><span class="badge ${x.p==="rent"?"rent":""}">${label(x.p)}</span></div>
+    <div class="d-body">
+      <div class="price">${money(x.price)} <small>جنيه${x.p==="rent"?" / شهرياً":""}</small></div>
+      <h3>${esc(x.title)}</h3>
+      <div class="loc">${AREAS[x.area]} · كود العقار <bdi>${code(x)}</bdi></div>
+      <div class="table">
+        <div><b>${x.size}</b>متر</div><div><b>${x.rooms||"—"}</b>غرف</div><div><b>${x.baths}</b>حمام</div><div><b>${esc(x.floor)}</b>الدور</div>
+      </div>
+      <div class="tags">${x.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+      <a class="btn btn-wa" href="${wa(msg(x))}" target="_blank" rel="noopener">${waIcon}استفسر على واتساب</a>
+      <a class="btn btn-line" href="tel:+${PHONE}">اتصل بينا</a>
+    </div>`;
+  d.showModal();
+  d.scrollTop = 0;
+}
+
+let toastTimer;
+function toast(t){
+  const el = $("#toast"); el.textContent = t; el.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("on"), 2800);
+}
+
+function resetFilters(){
+  Object.assign(state, {purpose:"", type:"", area:"", rooms:0, max:0, onlyFav:false});
+  $("#search").reset();
+  document.querySelectorAll("[data-purpose]").forEach(b => b.setAttribute("aria-pressed", b.dataset.purpose === ""));
+  $("#onlyFav").setAttribute("aria-pressed", false);
+}
+const goList = () => $("#listings").scrollIntoView();
+
+const opts = (arr, all, byIndex) => (all ? `<option value="">${all}</option>` : "") + arr.map((v,i) => `<option value="${byIndex?i:v}">${v}</option>`).join("");
+$("#f-type").innerHTML = opts(TYPES, "كل الأنواع");
+$("#f-area").innerHTML = opts(AREAS, "كل المناطق", true);
+$("#a-type").innerHTML = opts(TYPES);
+$("#a-area").innerHTML = opts(AREAS, "", true);
+
+function readFilters(){
+  state.type = $("#f-type").value;
+  state.area = $("#f-area").value;
+  state.rooms = Number($("#f-rooms").value);
+  state.max = Number($("#f-max").value);
+  render();
+}
+$("#search").addEventListener("input", readFilters);
+$("#search").addEventListener("submit", e => { e.preventDefault(); readFilters(); goList(); });
+$("#sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+
+document.addEventListener("click", e => {
+  const t = e.target;
+  const fav = t.closest("[data-fav]");
+  if (fav) {
+    const id = Number(fav.dataset.fav);
+    favs.has(id) ? favs.delete(id) : favs.add(id);
+    try { localStorage.setItem("co-favs", JSON.stringify([...favs])); } catch (err) {}
+    render(); return;
+  }
+  const open = t.closest("[data-open]");
+  if (open) return openItem(Number(open.dataset.open));
+  if (t.closest(".close") || t === $("#dlg")) return $("#dlg").close();
+  const pur = t.closest("[data-purpose]");
+  if (pur) {
+    state.purpose = pur.dataset.purpose;
+    document.querySelectorAll("[data-purpose]").forEach(b => b.setAttribute("aria-pressed", b === pur));
+    render(); return;
+  }
+  const area = t.closest("[data-area]");
+  if (area) { resetFilters(); state.area = area.dataset.area; $("#f-area").value = state.area; render(); goList(); return; }
+  if (t.closest("#onlyFav")) {
+    state.onlyFav = !state.onlyFav;
+    $("#onlyFav").setAttribute("aria-pressed", state.onlyFav);
+    render(); return;
+  }
+  if (t.closest("[data-reset]")) { resetFilters(); render(); }
+});
+
+$("#sellForm").addEventListener("submit", e => {
+  e.preventDefault();
+  window.open(wa(`السلام عليكم، أنا ${$("#s-name").value} وعاوز ${$("#s-purpose").value} عقار في ${$("#s-area").value}، مساحته ${$("#s-size").value} متر.`), "_blank", "noopener");
+});
+
+$("#addForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const file = $("#a-photo").files[0];
+  ITEMS.push({
+    id: Math.max(...ITEMS.map(i => i.id)) + 1, type: $("#a-type").value, p: $("#a-purpose").value,
+    area: Number($("#a-area").value), price: Number($("#a-price").value), size: Number($("#a-size").value),
+    rooms: Number($("#a-rooms").value), baths: 1, floor: "—", title: $("#a-title").value, tags: ["جديد"],
+    photo: file ? URL.createObjectURL(file) : null
+  });
+  e.target.reset(); resetFilters(); state.sort = "new"; $("#sort").value = "new";
+  render(); renderAreas(); goList(); toast("العقار اتضاف في أول القايمة (تجربة بس)");
+});
+
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+render();
+renderAreas();
+</script>
+</body>
+</html>
